@@ -21,6 +21,7 @@ const options = [
     //"rdma",
     //"configMultiUsers",
     //"chromium",
+    //"edge",
     //"firefox",
     //"quetta",
     //"tor",
@@ -504,6 +505,14 @@ Units.chromium = {
     override: (config) => addNameserverPolicy(config, { "RULE-SET:chromium": proxy_dns }),
 };
 
+Units.edge = {
+    "rule-providers": { edge: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,com.microsoft.emmx"]} },
+    "rules": ["SUB-RULE,(RULE-SET,edge),sub_edge"],
+    "sub-rules": { sub_edge: buildCommonSubRules("EDGE") },
+    "proxy-groups": [{ name: "EDGE", proxies: "(HKSG|HK|SG)" }],
+    override: (config) => addNameserverPolicy(config, { "RULE-SET:edge": proxy_dns }),
+};
+
 Units.firefox = {
     "rule-providers": { firefox: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME-REGEX,(?:org.mozilla.)?firefox"]} },
     "rules": ["SUB-RULE,(RULE-SET,firefox),sub_firefox"],
@@ -918,6 +927,7 @@ Icons.ios = {
     //SELECTOR: "",
     TAILSCALE: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/00/3e/bf/003ebf6e-1348-c7e2-ce3a-3d8109f67d51/Placeholder.mill/400x400bb-75.webp",
     CHROMIUM: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1d/8a/f0/1d8af0cf-38d6-ab20-69ba-288f81d1088f/Placeholder.mill/400x400Icon.ApSiOS01-75.webp",
+    EDGE: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/10/98/28/10982858-b74e-c17e-3c05-ac17732f0898/Placeholder.mill/400x400Icon.ApSiOS01-75.webp",
     FIREFOX: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2a/99/88/2a99882a-42d9-3741-43b7-ec121913935e/Placeholder.mill/400x400bb-75.webp",
     QUETTA: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/45/ca/4845cac1-dd89-fc30-3c08-652f2aed934c/Placeholder.mill/400x400bb-75.webp",
     TOR: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/56/fc/65/56fc6597-5a25-ed55-544e-43095013946f/Placeholder.mill/400x400bb-75.webp",
