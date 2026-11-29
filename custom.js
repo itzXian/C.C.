@@ -420,6 +420,10 @@ Units.configMultiUsers = {
         "IN-USER,       user1,              USER1",
         "IN-USER,       user2,              USER2",
     ],
+    "sub-rules": {
+        sub_user1: Custom.buildCommonSubRules("USER1"),
+        sub_user2: Custom.buildCommonSubRules("USER2"),
+    },
     "proxy-groups": [
         { name: "USER1", proxies: "RELAY" },
         { name: "USER2", proxies: "RELAY" },
