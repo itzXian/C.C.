@@ -19,6 +19,7 @@ const options = [
     //"shortProxyNames",
     //"tailscale",
     //"rdma",
+    //"configMultiUsers",
     //"chromium",
     //"firefox",
     //"quetta",
@@ -408,6 +409,23 @@ const config_tun = {
     "strict-route":          true,
 };
 Units.configTun = { override: (config) => Object.assign(config, { tun: config_tun }) };
+
+const config_multi_users = [
+    { name: "user1", type: "mixed", port: 7891, listen: "0.0.0.0", proxy: "USER1"},
+    { name: "user2", type: "mixed", port: 7892, listen: "0.0.0.0", proxy: "USER2"},
+];
+Units.configMultiUsers = {
+    "rules": [
+        "IN-USER,       user1,              USER1",
+        "IN-USER,       user2,              USER2",
+    ],
+    "proxy-groups": [
+        { name: "USER1", proxies: "RELAY" },
+        { name: "USER2", proxies: "RELAY" },
+    ],
+    override: (config) => Object.assign(config, { listeners: config_multi_users })
+};
+
 
 Units.hoyo = {
     "rule-providers": {
@@ -1000,4 +1018,4 @@ const main = (config) => {
 };
 
 const isNode = typeof process !== "undefined" && !!process.versions?.node;
-if (isNode) module.exports = { main, applyConfig, Units };
+if (isNode) module.exports = { main, applyConfig, Units, buildCommonSubRules };
