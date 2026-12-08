@@ -106,11 +106,13 @@ const buildRegex = (include = "", exclude = "") => {
 }
 
 const flbk_groups = [
-    { name: "FLBK HKSGJPUS", type: "fallback", filter: buildRegex(`${Filter.hk}|${Filter.sg}|${Filter.jp}|${Filter.us}`), proxies: ["AUTO HKSG", "AUTO JP", "AUTO US"] },
-    { name: "FLBK HKSG",     type: "fallback", filter: buildRegex(`${Filter.hk}|${Filter.sg}`), proxies: ["AUTO HKSG"], hidden: true },
-    { name: "FLBK JP",       type: "fallback", filter: buildRegex(`${Filter.jp}`), proxies: ["AUTO JP"] },
-    { name: "FLBK US",       type: "fallback", filter: buildRegex(`${Filter.us}`), proxies: ["AUTO US"] },
-    { name: "AUTO HKSG",     type: "url-test", filter: buildRegex(`${Filter.hk}|${Filter.sg}`), hidden: true },
+    { name: "FLBK HKSGJPUS", type: "fallback", filter: buildRegex(`${Filter.hk}|${Filter.sg}|${Filter.jp}|${Filter.us}`), proxies: ["AUTO HK", "AUTO SG", "AUTO JP", "AUTO US"] },
+    { name: "FLBK HK",       type: "fallback", filter: buildRegex(Filter.hk), proxies: ["AUTO HK"] },
+    { name: "FLBK SG",       type: "fallback", filter: buildRegex(Filter.sg), proxies: ["AUTO SG"] },
+    { name: "FLBK JP",       type: "fallback", filter: buildRegex(Filter.jp), proxies: ["AUTO JP"] },
+    { name: "FLBK US",       type: "fallback", filter: buildRegex(Filter.us), proxies: ["AUTO US"] },
+    { name: "AUTO HK",       type: "url-test", filter: buildRegex(Filter.hk), hidden: true },
+    { name: "AUTO SG",       type: "url-test", filter: buildRegex(Filter.sg), hidden: true },
     { name: "AUTO JP",       type: "url-test", filter: buildRegex(Filter.jp), hidden: true },
     { name: "AUTO US",       type: "url-test", filter: buildRegex(Filter.us), hidden: true },
     //{ name: "AUTO JP (1X)",  type: "url-test", filter: buildRegex(Filter.jp), "exclude-filter": "([.0][1-9]|[^.0][2-9])[倍xX✕✖⨉]", hidden: true },
@@ -118,14 +120,18 @@ const flbk_groups = [
     //{ name: "AUTO ALL",      type: "url-test", filter: buildRegex(""), hidden: true },
 ];
 const lbch_groups = [
-    { name: "FLBK (LBCH HKSGJPUS)", type: "fallback", use: [], proxies: ["LBCH HKSG", "LBCH JP", "LBCH US"] },
-    { name: "LBCH HKSG", type: "load-balance", filter: buildRegex(`${Filter.hk}|${Filter.sg}`), strategy: "consistent-hashing", timeout: 1000, hidden: true },
-    { name: "LBCH JP",   type: "load-balance", filter: buildRegex(Filter.jp), strategy: "consistent-hashing", timeout: 1000 },
-    { name: "LBCH US",   type: "load-balance", filter: buildRegex(Filter.us), strategy: "consistent-hashing", timeout: 1000 },
+    { name: "FLBK (LBCH HKSGJPUS)", type: "fallback", use: [], proxies: ["LBCH HK", "LBCH SG", "LBCH JP", "LBCH US"] },
+    { name: "LBCH HK", type: "load-balance", filter: buildRegex(Filter.hk), strategy: "consistent-hashing", timeout: 1000 },
+    { name: "LBCH SG", type: "load-balance", filter: buildRegex(Filter.sg), strategy: "consistent-hashing", timeout: 1000 },
+    { name: "LBCH JP", type: "load-balance", filter: buildRegex(Filter.jp), strategy: "consistent-hashing", timeout: 1000 },
+    { name: "LBCH US", type: "load-balance", filter: buildRegex(Filter.us), strategy: "consistent-hashing", timeout: 1000 },
 ];
 const relay_groups = [
     ...lbch_groups, ...flbk_groups,
-    { name: "LBRR HKSG", type: "load-balance", filter: buildRegex(`${Filter.hk}|${Filter.sg}`), strategy: "round-robin", timeout: 1000 },
+    { name: "LBRR HK", type: "load-balance", filter: buildRegex(Filter.hk), strategy: "round-robin", timeout: 1000 },
+    { name: "LBRR SG", type: "load-balance", filter: buildRegex(Filter.sg), strategy: "round-robin", timeout: 1000 },
+    { name: "LBRR JP", type: "load-balance", filter: buildRegex(Filter.jp), strategy: "round-robin", timeout: 1000 },
+    { name: "LBRR US", type: "load-balance", filter: buildRegex(Filter.us), strategy: "round-robin", timeout: 1000 },
     { name: "LBSS HKSGJPUS", type: "load-balance", filter: buildRegex(`${Filter.hk}|${Filter.sg}|${Filter.jp}|${Filter.us}`), strategy: "sticky-sessions", timeout: 1000 },
 ];
 const exit_groups = [
@@ -505,7 +511,7 @@ Units.chromium = {
     "rule-providers": { chromium: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,chromium"]} },
     "rules": ["SUB-RULE,(RULE-SET,chromium),sub_chromium"],
     "sub-rules": { sub_chromium: buildCommonSubRules("CHROMIUM") },
-    "proxy-groups": [{ name: "CHROMIUM", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "CHROMIUM", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:chromium": proxy_dns }),
 };
 
@@ -513,7 +519,7 @@ Units.edge = {
     "rule-providers": { edge: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,com.microsoft.emmx"]} },
     "rules": ["SUB-RULE,(RULE-SET,edge),sub_edge"],
     "sub-rules": { sub_edge: buildCommonSubRules("EDGE") },
-    "proxy-groups": [{ name: "EDGE", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "EDGE", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:edge": proxy_dns }),
 };
 
@@ -521,7 +527,7 @@ Units.firefox = {
     "rule-providers": { firefox: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME-REGEX,(?:org.mozilla.)?firefox"]} },
     "rules": ["SUB-RULE,(RULE-SET,firefox),sub_firefox"],
     "sub-rules": { sub_firefox: buildCommonSubRules("FIREFOX") },
-    "proxy-groups": [{ name: "FIREFOX", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "FIREFOX", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:firefox": proxy_dns }),
 };
 
@@ -529,7 +535,7 @@ Units.quetta = {
     "rule-providers": { quetta: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,net.quetta.browser"]} },
     "rules": ["SUB-RULE,(RULE-SET,quetta),sub_quetta"],
     "sub-rules": { sub_quetta:  buildCommonSubRules("QUETTA") },
-    "proxy-groups": [{ name: "QUETTA",  proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "QUETTA",  proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:quetta": proxy_dns }),
 };
 
@@ -537,7 +543,7 @@ Units.tor = {
     "rule-providers": { tor: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,org.torproject.torbrowser"]} },
     "rules": ["SUB-RULE,(RULE-SET,tor),sub_tor"],
     "sub-rules": { sub_tor: buildCommonSubRules("TOR") },
-    "proxy-groups": [{ name: "TOR", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "TOR", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:tor": proxy_dns }),
 };
 
@@ -545,7 +551,7 @@ Units.via = {
     "rule-providers": { via: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,mark.via.gp"]} },
     "rules": ["SUB-RULE,(RULE-SET,via),sub_via"],
     "sub-rules": { sub_via: buildCommonSubRules("VIA") },
-    "proxy-groups": [{ name: "VIA", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "VIA", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:via": proxy_dns }),
 };
 
@@ -553,7 +559,7 @@ Units.vivaldi = {
     "rule-providers": { vivaldi: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME-REGEX,(com.vivaldi.browser|vivaldi)"]} },
     "rules": ["SUB-RULE,(RULE-SET,vivaldi),sub_vivaldi"],
     "sub-rules": { sub_vivaldi: buildCommonSubRules("VIVALDI") },
-    "proxy-groups": [{ name: "VIVALDI", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "VIVALDI", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:vivaldi": proxy_dns }),
 };
 
@@ -561,7 +567,7 @@ Units.waterfox = {
     "rule-providers": { waterfox: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME-REGEX,(net.waterfox.android.release|waterfox)"]} },
     "rules": ["SUB-RULE,(RULE-SET,waterfox),sub_waterfox"],
     "sub-rules": { sub_waterfox: buildCommonSubRules("WATERFOX") },
-    "proxy-groups": [{ name: "WATERFOX", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "WATERFOX", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:waterfox": proxy_dns }),
 };
 
@@ -569,7 +575,7 @@ Units.yandex = {
     "rule-providers": { yandex: { type: "inline", behavior: "classical", payload: ["PROCESS-NAME,com.yandex.browser"]} },
     "rules": ["SUB-RULE,(RULE-SET,yandex),sub_yandex"],
     "sub-rules": { sub_yandex: buildCommonSubRules("YANDEX") },
-    "proxy-groups": [{ name: "YANDEX", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "YANDEX", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "RULE-SET:yandex": proxy_dns }),
 };
 
@@ -600,7 +606,7 @@ Units.bittorrent = {
 
 Units.ehentai = {
     "rules": ["GEOSITE,       ehentai,            EHENTAI"],
-    "proxy-groups": [{ name: "EHENTAI", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "EHENTAI", proxies: "(HK|SG)" }],
     override: (config) => addNameserverPolicy(config, { "GEOSITE:ehentai": proxy_dns }),
 };
 
@@ -790,7 +796,7 @@ Units.non_jp = {
         ]},
     },
     "rules": ["RULE-SET,      non_jp,             NON_JP"],
-    "proxy-groups": [{ name: "NON_JP", proxies: "(HKSG|HK|SG)" }],
+    "proxy-groups": [{ name: "NON_JP", proxies: "(HK|SG)" }],
 };
 
 Units.jp = {
