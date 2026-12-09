@@ -796,7 +796,7 @@ Units.non_jp = {
         ]},
     },
     "rules": ["RULE-SET,      non_jp,             NON_JP"],
-    "proxy-groups": [{ name: "NON_JP", proxies: "(HK|SG)" }],
+    "proxy-groups": [{ name: "NON_JP", proxies: "(LBRR SG|LBRR HK)" }],
 };
 
 Units.jp = {
@@ -809,7 +809,7 @@ Units.jp = {
         "RULE-SET,      jp_geosite,         JP",
         "GEOIP,         JP,                 JP,              no-resolve",
     ],
-    "proxy-groups": [{ name: "JP" }],
+    "proxy-groups": [{ name: "JP", proxies: "JP" }],
 };
 
 Units.non_cn = {
