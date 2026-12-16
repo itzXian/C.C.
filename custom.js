@@ -611,7 +611,11 @@ Units.ehentai = {
 };
 
 Units.ehentai_media = {
-    "rules": ["DOMAIN-SUFFIX, hath.network,       EHENTAI_MEDIA"],
+    "rules": [
+        "DOMAIN-SUFFIX, s.e-hentai.org,     EHENTAI_MEDIA",
+        "DOMAIN-SUFFIX, s.exhentai.org,     EHENTAI_MEDIA",
+        "DOMAIN-SUFFIX, hath.network,       EHENTAI_MEDIA",
+    ],
     "proxy-groups": [{ name: "EHENTAI_MEDIA", proxies: "LBRR", url: "http://hath.network" }],
 };
 
