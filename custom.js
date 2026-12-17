@@ -418,13 +418,13 @@ const config_tun = {
 Units.configTun = { override: (config) => Object.assign(config, { tun: config_tun }) };
 
 const config_multi_users = [
-    { name: "user1", type: "mixed", port: 7891, listen: "0.0.0.0", proxy: "USER1"},
-    { name: "user2", type: "mixed", port: 7892, listen: "0.0.0.0", proxy: "USER2"},
+    { name: "User1", type: "mixed", port: 7891, listen: "0.0.0.0", proxy: "USER1"},
+    { name: "User2", type: "mixed", port: 7892, listen: "0.0.0.0", proxy: "USER2"},
 ];
 Units.configMultiUsers = {
     "rules": [
-        "IN-USER,       user1,              USER1",
-        "IN-USER,       user2,              USER2",
+        "IN-USER,       User1,              sub_user1",
+        "IN-USER,       User2,              sub_user2",
     ],
     "sub-rules": {
         sub_user1: buildCommonSubRules("USER1"),
