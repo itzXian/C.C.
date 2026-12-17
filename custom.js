@@ -106,11 +106,11 @@ const buildRegex = (include = "", exclude = "") => {
 }
 
 const flbk_groups = [
-    { name: "FLBK HKSGJPUS", type: "fallback", filter: buildRegex(`${Filter.hk}|${Filter.sg}|${Filter.jp}|${Filter.us}`), proxies: ["AUTO HK", "AUTO SG", "AUTO JP", "AUTO US"] },
     { name: "FLBK HK",       type: "fallback", filter: buildRegex(Filter.hk), proxies: ["AUTO HK"] },
     { name: "FLBK SG",       type: "fallback", filter: buildRegex(Filter.sg), proxies: ["AUTO SG"] },
     { name: "FLBK JP",       type: "fallback", filter: buildRegex(Filter.jp), proxies: ["AUTO JP"] },
     { name: "FLBK US",       type: "fallback", filter: buildRegex(Filter.us), proxies: ["AUTO US"] },
+    { name: "FLBK HKSGJPUS", type: "fallback", filter: buildRegex(`${Filter.hk}|${Filter.sg}|${Filter.jp}|${Filter.us}`), proxies: ["AUTO HK", "AUTO SG", "AUTO JP", "AUTO US"] },
     { name: "AUTO HK",       type: "url-test", filter: buildRegex(Filter.hk), hidden: true },
     { name: "AUTO SG",       type: "url-test", filter: buildRegex(Filter.sg), hidden: true },
     { name: "AUTO JP",       type: "url-test", filter: buildRegex(Filter.jp), hidden: true },
@@ -120,11 +120,11 @@ const flbk_groups = [
     //{ name: "AUTO ALL",      type: "url-test", filter: buildRegex(""), hidden: true },
 ];
 const lbch_groups = [
-    { name: "FLBK (LBCH HKSGJPUS)", type: "fallback", use: [], proxies: ["LBCH HK", "LBCH SG", "LBCH JP", "LBCH US"] },
     { name: "LBCH HK", type: "load-balance", filter: buildRegex(Filter.hk), strategy: "consistent-hashing", timeout: 1000 },
     { name: "LBCH SG", type: "load-balance", filter: buildRegex(Filter.sg), strategy: "consistent-hashing", timeout: 1000 },
     { name: "LBCH JP", type: "load-balance", filter: buildRegex(Filter.jp), strategy: "consistent-hashing", timeout: 1000 },
     { name: "LBCH US", type: "load-balance", filter: buildRegex(Filter.us), strategy: "consistent-hashing", timeout: 1000 },
+    { name: "FLBK (LBCH HKSGJPUS)", type: "fallback", use: [], proxies: ["LBCH HK", "LBCH SG", "LBCH JP", "LBCH US"] },
 ];
 const relay_groups = [
     ...lbch_groups, ...flbk_groups,
