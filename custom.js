@@ -420,19 +420,27 @@ Units.configTun = { override: (config) => Object.assign(config, { tun: config_tu
 const config_multi_users = [
     { name: "User1", type: "mixed", port: 7891, listen: "0.0.0.0", proxy: "USER1"},
     { name: "User2", type: "mixed", port: 7892, listen: "0.0.0.0", proxy: "USER2"},
+    { name: "User3", type: "mixed", port: 7893, listen: "0.0.0.0", proxy: "USER3"},
+    { name: "User4", type: "mixed", port: 7894, listen: "0.0.0.0", proxy: "USER4"},
 ];
 Units.configMultiUsers = {
     "rules": [
-        "IN-USER,       User1,              sub_user1",
-        "IN-USER,       User2,              sub_user2",
+        "SUB-RULE,      (IN-USER,User1),    sub_user1",
+        "SUB-RULE,      (IN-USER,User2),    sub_user2",
+        "SUB-RULE,      (IN-USER,User3),    sub_user3",
+        "SUB-RULE,      (IN-USER,User4),    sub_user4",
     ],
     "sub-rules": {
         sub_user1: buildCommonSubRules("USER1"),
         sub_user2: buildCommonSubRules("USER2"),
+        sub_user3: buildCommonSubRules("USER3"),
+        sub_user4: buildCommonSubRules("USER4"),
     },
     "proxy-groups": [
-        { name: "USER1", proxies: "RELAY" },
-        { name: "USER2", proxies: "RELAY" },
+        { name: "USER1", proxies: "HK" },
+        { name: "USER2", proxies: "SG" },
+        { name: "USER3", proxies: "JP" },
+        { name: "USER4", proxies: "US" },
     ],
     override: (config) => Object.assign(config, { listeners: config_multi_users })
 };
